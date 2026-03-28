@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Web App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin-left: 5px;
+      border: none;
+      background: #28a745;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background: white;
+      margin: 5px auto;
+      padding: 10px;
+      width: 250px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    li:hover {
+      background: #ffdddd;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Simple To-Do App</h1>
+
+  <input type="text" id="inputBox" placeholder="Enter item">
+  <button onclick="addItem()">Add</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    function addItem() {
+      let input = document.getElementById("inputBox");
+      let value = input.value;
+
+      if (value === "") {
+        alert("Please enter something!");
+        return;
+      }
+
+      let li = document.createElement("li");
+      li.textContent = value;
+
+      // Remove item on click
+      li.onclick = function () {
+        this.remove();
+      };
+
+      document.getElementById("list").appendChild(li);
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
